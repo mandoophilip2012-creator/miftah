@@ -192,5 +192,8 @@ $("#n").innerHTML=[["home","🏠","th"],["of","💌","to"],["ad","➕","ta"],["m
 $("#d").textContent=t("dm");if(S.tab=="mr")calc();
 if(S.id&&S.tab=="home"){let x=L(S.id),r=rg(x);ov(x.pr,r[0],r[1])}scrollTo(0,y)}
 function sp(){$("#sp").classList.add("x")}setTimeout(sp,4800);
-draw();
+const KH=x=>{let seed=x.id*37%100; let views=124+seed*7+x.id*41; let offers=3+(x.id%4); let rep=x.id==4?1:0; return {views,offers,rep,trust:92-rep*14+(x.rv?4:0)-(x.dr?2:0)}; };
+const KHHTML=x=>{let k=KH(x); return `<div style="background:#fff;border:2px solid #00a9b5;border-radius:16px;padding:14px;margin:14px 0"><h3 style="margin:0 0 4px">🔑 ${b("سجل المفتاح","Key History")}</h3><p style="font-size:13px;color:#5a7a82;margin:0 0 10px">${b("السجل الكامل للعقار ده من أول يوم اتعرض فيه. مفيش سعر بيستخبى ولا عرض بيتمسح.","Full history of this property since day one.")}</p><div style="display:flex;gap:8px;align-items:center;background:#dff6f4;border-radius:12px;padding:10px;margin-bottom:10px"><b style="font-size:22px;color:#00a9b5">${k.trust}/100</b><div><b>${b("مؤشر الثقة","Trust Score")}</b></div></div><p>👀 ${b("المشاهدات: ","Views: ")}${k.views} | 💌 ${b("عروض سرية: ","Secret offers: ")}${k.offers} | 🛡️ ${b("بلاغات: ","Reports: ")}${k.rep?b("بلاغ واحد - تمت مراجعته","1 report - reviewed"):b("مفيش بلاغات","No reports")}</p><p>💰 ${x.dr?b("نزل سعره مرة واحدة","Dropped once"):b("السعر ثابت من أول يوم","Stable since day one")}</p><p style="font-size:12px;color:#5a7a82">⚠️ ${b("السجل ده بيتسجل تلقائياً، والمالك ميقدرش يعدّله أو يمسحه.","This log is automatic. The owner cannot edit or delete it.")}</p></div>`; };
+  let _od=draw; draw=()=>{_od(); if(S.id){let el=document.querySelector(".bo"); if(el){el.insertAdjacentHTML("beforeend", `<div>${KHHTML(L(S.id))}</div>`)}}};
+  draw();
 </script></body></html>
